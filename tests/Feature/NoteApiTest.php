@@ -59,4 +59,20 @@ class NoteApiTest extends TestCase
         $response->assertUnprocessable()
             ->assertJsonValidationErrors(['title', 'content']);
     }
+
+    public function test_it_deletes_a_note(): void
+    {
+        $note = Note::create([
+            'title' => 'Remove me',
+            'content' => 'This note should be deleted',
+        ]);
+
+        $response = $this->deleteJson('/api/notes/' . $note->id);
+
+        $response->assertNoContent();
+
+        $this->assertDatabaseMissing('notes', [
+            'id' => $note->id,
+        ]);
+    }
 }

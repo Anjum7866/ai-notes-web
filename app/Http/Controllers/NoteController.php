@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateNoteRequest;
 use App\Models\Note;
 use App\Services\NoteAiService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Response;
 use Illuminate\Http\Request;
 use OpenApi\Attributes as OA;
 
@@ -213,7 +214,7 @@ class NoteController extends Controller
             new OA\Response(response: 404, description: 'Note not found'),
         ]
     )]
-    public function destroy(Note $note): JsonResponse
+    public function destroy(Note $note): Response
     {
         $note->delete();
 
